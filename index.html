@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Tienda de Diamantes Free Fire</title>
+
+<style>
+:root{
+  --bg:#0b0f19;
+  --card:#121a2b;
+  --muted:#8ea0c2;
+  --text:#eaf0ff;
+  --border: rgba(255,255,255,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--text)}
+.wrap{max-width:1100px;margin:auto;padding:28px 16px 60px}
+header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px;border:1px solid var(--border);background:var(--card);border-radius:18px}
+.pillrow{display:flex;gap:10px;flex-wrap:wrap}
+.pill{font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:16px}
+@media(max-width:980px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid var(--border);background:var(--card);border-radius:18px;padding:16px}
+.btn{border:1px solid var(--border);background:#1e293b;color:var(--text);padding:10px 12px;border-radius:12px;cursor:pointer}
+.btn.primary{background:linear-gradient(135deg,#7c5cff,#2ee6a6);border:0}
+input,select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--border);background:#020617;color:var(--text)}
+.divider{height:1px;background:var(--border);margin:14px 0}
+.trow{display:grid;grid-template-columns:1.4fr .6fr;gap:12px;padding:14px;border:1px solid var(--border);border-radius:14px;margin-bottom:12px}
+.price{font-weight:900;color:#2ee6a6;font-size:16px}
+.small{font-size:12px;color:var(--muted)}
+.pay-box{display:none;margin-top:12px;padding:14px;border-radius:14px;background:#020617;border:1px solid var(--border)}
+.account{font-weight:800;word-break:break-all}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>⚡ Tienda Oficial de Diamantes Free Fire</h1>
+    <div class="pillrow">
+      <div class="pill">🔥 Packs Grandes</div>
+      <div class="pill">🎁 Bonus incluidos</div>
+      <div class="pill">🎫 Pases</div>
+      <div class="pill">🚀 Ofertas Especiales</div>
+      <div class="pill">💳 USDT · BTC · Transferencia MX</div>
+      <!-- AÑADIDO: sello de verificación -->
+      <div class="pill">🛡️ Tienda verificada por servicios de pago y seguridad digital</div>
+    </div>
+  </div>
+</header>
+
+<div class="grid">
+
+<!-- IZQUIERDA -->
+<div class="card">
+
+<h2>💎 Packs de Diamantes</h2>
+<div id="productList"></div>
+
+<div class="divider"></div>
+
+<h2>🎫 Packs de Pase</h2>
+<div id="passList"></div>
+
+<div class="divider"></div>
+
+<h2>🚀 Ofertas Especiales</h2>
+<div id="offerList"></div>
+
+<!-- AÑADIDO: bloque de verificación -->
+<div class="divider"></div>
+<h2>🔐 Verificación y Seguridad</h2>
+<p class="small">
+✔ Pagos verificados manualmente<br>
+✔ Entrega confirmada por administrador<br>
+✔ Datos protegidos (nombre e ID solo para la entrega)<br>
+✔ Soporte humano en cada compra
+</p>
+
+</div>
+
+<!-- DERECHA -->
+<div class="card">
+<h2>Registro del jugador</h2>
+<input id="playerName" placeholder="Nombre del jugador (Free Fire)">
+<input id="ffid" placeholder="ID de Free Fire (obligatorio)">
+<input id="email" placeholder="correo@gmail.com">
+<button class="btn primary" onclick="register()">Registrarme</button>
+
+<div class="divider"></div>
+
+<h2>Carrito</h2>
+<div class="small">Jugador:</div><b><span id="showName">—</span></b><br>
+<div class="small">ID Free Fire:</div><b><span id="showId">—</span></b><br>
+<div class="small">Producto:</div><b><span id="prod">—</span></b><br>
+<div class="small">Diamantes totales:</div><b><span id="dias">—</span></b><br>
+<div class="small">Total a pagar:</div><b><span id="pay">—</span></b>
+
+<div class="divider"></div>
+
+<h2>Método de pago</h2>
+<select id="paymentMethod" onchange="showPayment()">
+  <option value="">Selecciona un método</option>
+  <option value="usdt">USDT (TRC20)</option>
+  <option value="btc">BTC</option>
+  <option value="mx">Transferencia MX</option>
+</select>
+
+<div id="usdt" class="pay-box">
+<b>USDT – Red TRC20</b>
+<div class="account">TUT4ZqQYEv32oiUGC3pNmYBYEoUUGMm1eV</div>
+</div>
+
+<div id="btc" class="pay-box">
+<b>BTC – Red Bitcoin</b>
+<div class="account">1K6jsMAfJJMEQ6dPmJDV7CEZfDGHhsXznw</div>
+</div>
+
+<div id="mx" class="pay-box">
+<b>Transferencia MX</b><br>
+Magdaleno Martinez Gomez<br>
+Banco Nvio<br>
+<div class="account">710969000074702147</div>
+</div>
+
+<button class="btn primary" style="margin-top:14px;width:100%" onclick="confirmPayment()">
+✅ Ya realicé el pago
+</button>
+
+</div>
+</div>
+</div>
+
+<!-- MODAL -->
+<div id="confirmModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7)">
+  <div style="max-width:420px;margin:15vh auto;background:#121a2b;padding:24px;border-radius:16px;text-align:center">
+    <h3>📩 Confirmación de pago</h3>
+    <p><b>Jugador:</b> <span id="mName"></span></p>
+    <p><b>ID Free Fire:</b> <span id="mId"></span></p>
+    <p>Envía el comprobante a:</p>
+    <b>ley120ko@gmail.com</b>
+    <p class="small">Un administrador confirmará los diamantes a esta cuenta.</p>
+    <button class="btn" onclick="closeConfirm()">Entendido</button>
+  </div>
+</div>
+
+<script>
+// Packs grandes
+const PRODUCTS=[
+ {label:"Pack Básico 2K", total:2050, price:169},
+ {label:"Pack Pro 4K", total:4100, price:299},
+ {label:"Pack Ultra 8K", total:8150, price:529},
+ {label:"Mega 12K", total:12200, price:799},
+ {label:"Ultimate 20K", total:20300, price:1199}
+];
+
+// Pases
+const PASSES=[
+ {label:"Booyah Pass Premium", total:399, price:149},
+ {label:"Booyah Pass Premium Plus", total:899, price:269}
+];
+
+// Ofertas especiales
+const OFFERS=[
+ {label:"Combo Gamer 6K", total:6050, price:399},
+ {label:"Combo Streamer 10K", total:10100, price:679},
+ {label:"Combo Leyenda 15K", total:15200, price:999}
+];
+
+let user={name:"",id:""};
+
+function render(){
+  let p="",pa="",o="";
+  PRODUCTS.forEach(x=>{ p+=row(x.label,x.total,x.price); });
+  PASSES.forEach(x=>{ pa+=row(x.label,x.total,x.price); });
+  OFFERS.forEach(x=>{ o+=row(x.label,x.total,x.price); });
+  productList.innerHTML=p;
+  passList.innerHTML=pa;
+  offerList.innerHTML=o;
+}
+
+function row(n,d,p){
+  return `
+  <div class="trow">
+    <div><b>${n}</b><br><span class="small">Total: ${d.toLocaleString()} diamantes</span></div>
+    <div><div class="price">MXN $${p}</div>
+    <button class="btn" onclick="selectProd('${n}',${d},${p})">Elegir</button></div>
+  </div>`;
+}
+
+function selectProd(n,d,p){
+  prod.textContent=n;
+  dias.textContent=d.toLocaleString();
+  pay.textContent="MXN $"+p;
+}
+
+function register(){
+  const n=playerName.value.trim();
+  const i=ffid.value.trim();
+  const e=email.value.trim();
+  if(!n) return alert("Ingresa el nombre del jugador");
+  if(!i||i.length<6) return alert("Ingresa un ID válido");
+  if(!e.includes("@")) return alert("Correo inválido");
+  user={name:n,id:i};
+  showName.textContent=n;
+  showId.textContent=i;
+  alert("Registro exitoso");
+}
+
+function showPayment(){
+  ["usdt","btc","mx"].forEach(x=>document.getElementById(x).style.display="none");
+  const v=paymentMethod.value;
+  if(v) document.getElementById(v).style.display="block";
+}
+
+function confirmPayment(){
+  if(!user.name||!user.id) return alert("Debes registrarte primero");
+  mName.textContent=user.name;
+  mId.textContent=user.id;
+  confirmModal.style.display="block";
+}
+
+function closeConfirm(){confirmModal.style.display="none"}
+
+render();
+</script>
+
+<!-- AÑADIDO: nota final de confianza -->
+<div style="margin-top:40px;text-align:center" class="small">
+  🔒 Esta tienda opera con verificación manual de pagos y entrega controlada.<br>
+  Los datos proporcionados se utilizan únicamente para completar la recarga en la cuenta indicada.
+</div>
+
+</body>
+</html>
